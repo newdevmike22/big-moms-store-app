@@ -14,7 +14,7 @@ export default function BigMomSignIn({ onClose }) {
     await supabase.auth.signInWithOAuth({
       provider: "google",
       options: {
-        redirectTo: "http://localhost:5173",
+        redirectTo: window.location.origin, // Changes automatically based on where you are
       },
     });
   };
@@ -23,7 +23,7 @@ export default function BigMomSignIn({ onClose }) {
     await supabase.auth.signInWithOAuth({
       provider: "facebook",
       options: {
-        redirectTo: "http://localhost:5173",
+        redirectTo: window.location.origin, // This makes it work on both Localhost and Netlify
       },
     });
   };

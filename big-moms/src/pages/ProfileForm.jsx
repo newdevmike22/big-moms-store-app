@@ -1,7 +1,7 @@
 import { useState } from "react";
 import Navigation from "../components/Navigation";
 import Footer from "../components/Footer";
-import { FaCookie, FaCheckCircle } from "react-icons/fa"; // Added FaCheckCircle
+import { FaCookie, FaCheckCircle } from "react-icons/fa";
 import { supabase } from "../lib/supabase";
 
 const ProfileForm = ({ onSignIn, cartCount }) => {
@@ -19,7 +19,7 @@ const ProfileForm = ({ onSignIn, cartCount }) => {
 
   const [errors, setErrors] = useState({});
   const [submitError, setSubmitError] = useState("");
-  const [isSuccess, setIsSuccess] = useState(false); // New Success State
+  const [isSuccess, setIsSuccess] = useState(false);
   const [loading, setLoading] = useState(false);
 
   const handleChange = (e) => {
@@ -64,10 +64,12 @@ const ProfileForm = ({ onSignIn, cartCount }) => {
 
     setLoading(true);
 
-    // 1️⃣ Create auth user
-    const { data: authData, error: authError } = await supabase.auth.signUp({
+    const { error: authError } = await supabase.auth.signUp({
       email: formData.email,
       password: formData.password,
+      options: {
+        emailRedirectTo: "https://big-moms-cookies-app.netlify.app/login",
+      },
     });
 
     if (authError) {
@@ -76,28 +78,8 @@ const ProfileForm = ({ onSignIn, cartCount }) => {
       return;
     }
 
-    const user = authData.user;
-
-    // 2️⃣ Insert profile row
-    const { error: profileError } = await supabase.from("profiles").insert({
-      id: user.id,
-      first_name: formData.firstName,
-      last_name: formData.lastName,
-      phone: formData.phone,
-      ext: formData.ext,
-      marketing: formData.marketing,
-    });
-
     setLoading(false);
-
-    if (profileError) {
-      setSubmitError(profileError.message);
-      return;
-    }
-
-    // Success!
-    console.log("Profile created successfully");
-    setIsSuccess(true); // Trigger the success view
+    setIsSuccess(true);
   };
 
   const Label = ({ text }) => (
@@ -119,7 +101,6 @@ const ProfileForm = ({ onSignIn, cartCount }) => {
         </div>
 
         {isSuccess ? (
-          // Success Message View
           <div className="max-w-2xl mx-auto bg-white p-12 text-center shadow-sm border border-gray-100 mt-8 rounded-md">
             <FaCheckCircle className="text-green-500 text-6xl mx-auto mb-4" />
             <h2 className="text-2xl font-bold text-gray-800 mb-2">Profile Created!</h2>
@@ -131,7 +112,6 @@ const ProfileForm = ({ onSignIn, cartCount }) => {
             </button>
           </div>
         ) : (
-          // The Original Form
           <form onSubmit={handleSubmit} className="max-w-2xl mx-auto bg-white p-6 space-y-4">
             {submitError && <p className="text-sm text-red-600 bg-red-50 p-2 rounded">{submitError}</p>}
 
