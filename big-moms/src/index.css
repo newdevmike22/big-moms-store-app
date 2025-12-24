@@ -1,5 +1,12 @@
+@import url("https://fonts.googleapis.com/css2?family=Questrial&family=Roboto:ital,wght@0,100..900;1,100..900&family=Tourney:ital,wght@0,100..900;1,100..900&display=swap");
+
 @import "tailwindcss";
 
 .no-scroll {
   overflow: hidden;
+}
+
+.boldType {
+  font-family: "Roboto";
+  font-weight: 900;
 }
